@@ -3,13 +3,14 @@ package com.bestphotoselect.ui.scan
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +50,13 @@ fun ScanScreen(
         if (state is ScanState.Done) onDone()
     }
 
+    // Bu ekranın Scaffold'u yok; zemin ve yazı rengi temadan açıkça alınır ki koyu
+    // temada yazılar koyu zeminde kaybolmasın.
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground
+    ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -61,7 +69,8 @@ fun ScanScreen(
             is ScanState.Running -> {
                 Text(
                     text = stringResource(R.string.scan_title),
-                    style = MaterialTheme.typography.headlineSmall
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Column(
                     modifier = Modifier.padding(vertical = 24.dp),
@@ -113,5 +122,6 @@ fun ScanScreen(
                 CircularProgressIndicator()
             }
         }
+    }
     }
 }

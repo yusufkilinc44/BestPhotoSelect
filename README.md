@@ -87,7 +87,7 @@ Gereksinim: Android 11 (API 30) veya üzeri, ARM işlemcili telefon.
 
 ## Derleme ve sürüm
 
-Tek uygulama, tek sürüm: `app/` (v2.10.6, versionCode 41). APK yalnızca ARM
+Tek uygulama, tek sürüm: `app/` (v2.10.7, versionCode 42). APK yalnızca ARM
 (arm64-v8a, armeabi-v7a) içerir.
 
 ```bash
@@ -122,6 +122,11 @@ tanımlı değilse repodaki `keystore/bestphoto.keystore` kullanılır. Yerel de
 aynı adlı ortam değişkenleri verilebilir.
 
 ## Sürüm notları
+
+### v2.10.7 (versionCode 42)
+- **Düzeltme:** tarama ekranında yazılar koyu temada koyu zeminde kaybolup okunmuyordu
+  (ekranın kendi zemini olmadığı için yazı rengi temadan gelmiyordu). Tarama ekranı ve
+  tüm uygulama artık temanın zemin ve yazı renklerini kullanıyor.
 
 ### v2.10.6 (versionCode 41)
 - **Albüm listesi güncel kalır:** liste uygulamaya her dönüşte galeriden yeniden okunur;

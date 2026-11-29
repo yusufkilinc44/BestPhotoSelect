@@ -8,9 +8,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bestphotoselect.data.ScanRepository
 import com.bestphotoselect.data.SettingsRepository
@@ -19,9 +23,9 @@ import com.bestphotoselect.data.model.ThemeMode
 import com.bestphotoselect.ui.AppNav
 import com.bestphotoselect.ui.theme.BestPhotoTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import javax.inject.Inject
 
 @AndroidEntryPoint
 // AppCompatActivity: uygulama içi dil seçimi Android 13 altında da etkinlik
@@ -57,7 +61,15 @@ class MainActivity : AppCompatActivity() {
                 onDispose {}
             }
             BestPhotoTheme(darkTheme = dark) {
-                AppNav(openResultsRequest = openResultsRequest.intValue)
+                // Her ekranın altında temanın zemin ve yazı rengi olsun: kendi
+                // Scaffold'u olmayan bir ekranda yazı varsayılan siyaha düşmesin.
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground
+                ) {
+                    AppNav(openResultsRequest = openResultsRequest.intValue)
+                }
             }
         }
     }
